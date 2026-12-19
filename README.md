@@ -2,7 +2,7 @@
 
 Complete Python implementation of 5 uninformed search algorithms with test cases, visualization and comparison.
 
-## 📋 Implemented algorithms
+## Implemented algorithms
 
 ### 1. **BFS (Breadth-First Search)**
 - **File**: `algorithms/bfs.py`
@@ -33,7 +33,7 @@ Complete Python implementation of 5 uninformed search algorithms with test cases
 - **Structure**: Repeated DLS with incremental limits
 - **Properties**:
   - ✓ Complete
-  - ✓ Optimal (combines the advantages of BFS and DFS)
+  - ✓ Optimal in number of steps (combines the advantages of BFS and DFS)
   - Use: Very large spaces where BFS uses too much memory
 
 ### 5. **UCS (Uniform-Cost Search)**
@@ -44,7 +44,7 @@ Complete Python implementation of 5 uninformed search algorithms with test cases
   - ✓ Optimal in total cost
   - Use: Weighted graphs, find the lowest-cost path
 
-## 📁 Project structure
+## Project structure
 
 ```
 search-algorithms/
@@ -67,7 +67,7 @@ search-algorithms/
 └── README.md          # This file
 ```
 
-## 🚀 Installation and usage
+## Installation and usage
 
 ### Prerequisites
 - Python 3.8+
@@ -94,7 +94,7 @@ python main.py
 # Follow the instructions in the interactive menu
 ```
 
-## 🧪 Test cases
+## Test cases
 
 ### 1. Simple graph
 Simple 6-node network for quick tests:
@@ -140,7 +140,7 @@ Tree with variable edge weights:
 
 **Use**: Search problem in discrete state spaces
 
-## 📊 Main features
+## Main features
 
 ### For each search it returns:
 1. **Found path**: List of nodes from start to goal
@@ -154,14 +154,14 @@ Tree with variable edge weights:
 - Comparison table with all algorithms
 - ANSI colors for better readability
 
-## 📈 Example output
+## Example output
 
 ```
 ==================================================
   CITY ROUTE  
 ==================================================
 
-📊 Graph information: City Route
+Graph information: City Route
    Nodes: Madrid, Barcelona, Valencia, Alicante, Tarragona
    Total nodes: 5
    Total edges: 5
@@ -188,7 +188,7 @@ IDS                    | Yes               | 5                | N/A      | 0.031
 UCS                    | Yes               | 3                | 560.00   | 0.0401
 ```
 
-## 🔄 Algorithm comparison
+## Algorithm comparison
 
 | Algorithm | Complete | Optimal | Memory | Time   | Best for |
 |-----------|----------|---------|--------|--------|----------|
@@ -198,7 +198,7 @@ UCS                    | Yes               | 3                | 560.00   | 0.040
 | IDS       | ✓        | ✓       | Medium | Medium | Large spaces |
 | UCS       | ✓        | ✓       | High   | Slow   | Weighted graphs |
 
-## 💡 Important notes
+## Important notes
 
 ### BFS vs DFS
 - **BFS**: Guarantees the shortest path (number of steps)
@@ -217,7 +217,7 @@ UCS                    | Yes               | 3                | 560.00   | 0.040
 - Useful when you know where to search
 - Avoids infinite search on cyclic graphs
 
-## 🎓 Educational concepts
+## Educational concepts
 
 The project demonstrates:
 - Data structures (queue, stack, heap)
@@ -226,7 +226,7 @@ The project demonstrates:
 - Comparative analysis
 - Algorithm visualization
 
-## ✅ Requirements checklist
+## Requirements checklist
 
 - [x] Implement BFS correctly
 - [x] Implement DFS correctly
@@ -242,11 +242,11 @@ The project demonstrates:
 - [x] Multiple test cases
 - [x] Complete documentation
 
-## 📝 License
+## License
 
 This project is for educational use.
 
-## 👨‍💻 Author
+## Author
 
 Implementation of search algorithms for educational purposes.
 
