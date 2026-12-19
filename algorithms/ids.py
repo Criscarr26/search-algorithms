@@ -31,6 +31,13 @@ def busqueda_profundizacion_iterativa(grafo: Dict, inicio: str, objetivo: str,
         - Número de nodos explorados (en TODAS las iteraciones)
     """
     
+    if max_profundidad is not None and (
+        not isinstance(max_profundidad, int)
+        or isinstance(max_profundidad, bool)
+        or max_profundidad < 0
+    ):
+        raise ValueError("Maximum depth must be a non-negative integer or None.")
+
     todos_nodos_explorados = set()
     
     def dls_recursivo(nodo: str, profundidad: int, visitados: Set[str], 

@@ -1,4 +1,4 @@
-"""Casos de prueba para los algoritmos de búsqueda."""
+"""Synthetic example graphs for the search algorithms."""
 
 from .graph import Grafo
 

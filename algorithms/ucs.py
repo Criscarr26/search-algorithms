@@ -11,6 +11,8 @@ Características:
 """
 
 import heapq
+import math
+from numbers import Real
 from typing import List, Tuple, Dict, Set, Optional
 
 
@@ -33,6 +35,20 @@ def busqueda_costo_uniforme(grafo: Dict, costos: Dict, inicio: str,
         - Costo total del camino (None si no existe)
     """
     
+    # UCS relies on non-negative finite edge costs (Dijkstra's invariant).
+    for origen, vecinos in grafo.items():
+        for destino in vecinos:
+            costo_arista = costos.get((origen, destino), 1)
+            if (
+                isinstance(costo_arista, bool)
+                or not isinstance(costo_arista, Real)
+                or not math.isfinite(costo_arista)
+                or costo_arista < 0
+            ):
+                raise ValueError(
+                    f"Edge cost for {origen!r} -> {destino!r} must be a finite, non-negative number."
+                )
+
     # Inicializar estructuras
     # Heap: (costo_acumulado, nodo)
     heap = [(0, inicio)]

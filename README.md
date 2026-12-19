@@ -64,6 +64,10 @@ search-algorithms/
 ├── main.py             # Main program
 ├── visualization.py    # Visualization module
 ├── requirements.txt    # Dependencies
+├── requirements-dev.txt # Test dependencies
+├── test_all.py         # Checks paths and optimality over all examples
+├── verify.py           # Import and BFS smoke check
+├── tests/              # Invalid-input regression tests
 └── README.md          # This file
 ```
 
@@ -94,6 +98,16 @@ python main.py
 # Follow the instructions in the interactive menu
 ```
 
+### Tests
+
+Install the optional test dependency and run the automated checks:
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+python test_all.py
+```
+
 ## Test cases
 
 ### 1. Simple graph
@@ -107,7 +121,7 @@ Simple 6-node network for quick tests:
 **Use**: Quick functionality check
 
 ### 2. City route
-Graph representing Spanish cities connected with real distances:
+Illustrative graph using Spanish city names and synthetic edge costs (not real routing distances):
 ```
 Madrid ←→ Barcelona
   ↓         ↓
@@ -156,6 +170,8 @@ Tree with variable edge weights:
 
 ## Example output
 
+Illustrative output; execution times vary by machine and run.
+
 ```
 ==================================================
   CITY ROUTE  
@@ -166,12 +182,12 @@ Graph information: City Route
    Total nodes: 5
    Total edges: 5
 
-▶ BFS (Breadth-First Search):
-✓ Path found:
+-> BFS (Breadth-First Search):
+Path found:
   Madrid → Valencia → Alicante
   Path length: 3
-  Explored nodes: 3
-  Explored nodes: Madrid, Valencia, Alicante
+  Explored nodes: 5
+  Explored nodes: Alicante, Barcelona, Madrid, Tarragona, Valencia
   
 [... results of other algorithms ...]
 
@@ -181,11 +197,11 @@ ALGORITHM COMPARISON
 
 Algorithm               | Path found | Explored nodes | Cost     | Time (ms)
 ────────────────────────────────────────────────────────────────────────────────────
-BFS                    | Yes               | 3                | N/A      | 0.0234
-DFS                    | Yes               | 3                | N/A      | 0.0156
-DLS                    | Yes               | 3                | N/A      | 0.0189
-IDS                    | Yes               | 5                | N/A      | 0.0312
-UCS                    | Yes               | 3                | 560.00   | 0.0401
+BFS                    | Yes               | 5                | N/A      | varies
+DFS                    | Yes               | 5                | N/A      | varies
+DLS                    | Yes               | 5                | N/A      | varies
+IDS                    | Yes               | 5                | N/A      | varies
+UCS                    | Yes               | 3                | 560.00   | varies
 ```
 
 ## Algorithm comparison
@@ -252,10 +268,24 @@ Implementation of search algorithms for educational purposes.
 
 ---
 
-**Enjoy exploring search algorithms!** 🎯
+Enjoy exploring search algorithms!
 
 ## Applications
 
 In [`aplicaciones/entrega_paquetes.ipynb`](aplicaciones/entrega_paquetes.ipynb)
-the package's algorithms are applied to a real problem: planning package delivery
-by comparing classic search strategies. The notebook includes the executed results.
+the package's algorithms are applied to a package-delivery demonstration by
+comparing classic search strategies. The notebook includes executed results.
+
+## Synthetic data and simulations
+
+The predefined graphs, including the graph that uses Spanish city names, are synthetic teaching examples. Their edges and costs are illustrative and do not represent verified routes or distance data. The package-delivery notebook is also a demonstration scenario.
+
+## Limitations
+
+These implementations target small finite graphs and use recursive DLS and IDS, which can hit Python's recursion limit on deep graphs. UCS requires non-negative finite costs. The displayed execution times are illustrative and are not benchmarks.
+
+## Next steps
+
+- Add focused automated unit tests for each algorithm and validation boundary.
+- Add iterative versions of depth-limited and iterative-deepening search for deep graphs.
+- Keep any performance comparisons reproducible and separate from illustrative output.

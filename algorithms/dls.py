@@ -31,6 +31,9 @@ def busqueda_profundidad_limitada(grafo: Dict, inicio: str, objetivo: str,
         - Número de nodos explorados
     """
     
+    if not isinstance(limite, int) or isinstance(limite, bool) or limite < 0:
+        raise ValueError("Depth limit must be a non-negative integer.")
+
     nodos_explorados = set()
     
     def dls_recursivo(nodo: str, profundidad: int, padres: Dict) -> Optional[List[str]]:
