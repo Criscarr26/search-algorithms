@@ -276,6 +276,8 @@ Enjoy exploring search algorithms!
 In [`aplicaciones/entrega_paquetes.ipynb`](aplicaciones/entrega_paquetes.ipynb)
 the package's algorithms are applied to a package-delivery demonstration by
 comparing classic search strategies. The notebook includes executed results.
+The notebooks' markdown, comments and docstrings are in English; printed messages in
+cells with saved outputs stay in Spanish so they match those outputs.
 
 ## Synthetic data and simulations
 
@@ -284,6 +286,8 @@ The predefined graphs, including the graph that uses Spanish city names, are syn
 ## Limitations
 
 These implementations target small finite graphs and use recursive DLS and IDS, which can hit Python's recursion limit on deep graphs. UCS requires non-negative finite costs. The displayed execution times are illustrative and are not benchmarks.
+
+In the published package-delivery notebook, three code cells (the problem class, the helper functions and the scenario runner) are incomplete, so the notebook does not run end to end as published. Its saved outputs come from the complete original run.
 
 ## Next steps
 
