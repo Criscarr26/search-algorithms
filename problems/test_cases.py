@@ -5,9 +5,9 @@ from .graph import Grafo
 
 def obtener_grafo_ciudades() -> tuple:
     """
-    Crea un grafo de ciudades conectadas.
+    Builds a graph of connected cities.
     
-    Estructura:
+    Structure:
         Madrid ---200--- Barcelona
           |                |
          310             180
@@ -19,16 +19,16 @@ def obtener_grafo_ciudades() -> tuple:
         Alicante
     
     Returns:
-        (Grafo, inicio, objetivo)
+        (Graph, start, goal)
     """
-    grafo = Grafo("Ruta de Ciudades")
+    grafo = Grafo("City Route")
     
-    # Agregar ciudades (nodos)
+    # Add the cities (nodes)
     ciudades = ["Madrid", "Barcelona", "Valencia", "Alicante", "Tarragona"]
     for ciudad in ciudades:
         grafo.adyacencia[ciudad] = []
     
-    # Agregar conexiones (aristas) con distancias
+    # Add the connections (edges) with distances
     conexiones = [
         ("Madrid", "Barcelona", 630),
         ("Madrid", "Valencia", 310),
@@ -45,9 +45,9 @@ def obtener_grafo_ciudades() -> tuple:
 
 def obtener_mapa_costos() -> tuple:
     """
-    Crea un grafo con nodos y costos variables.
+    Builds a graph with nodes and varying costs.
     
-    Estructura tipo árbol con pesos:
+    Weighted tree-like structure:
             A
            / \
           B   C
@@ -55,11 +55,11 @@ def obtener_mapa_costos() -> tuple:
         D E   F G
     
     Returns:
-        (Grafo, inicio, objetivo)
+        (Graph, start, goal)
     """
-    grafo = Grafo("Mapa con Costos")
+    grafo = Grafo("Cost Map")
     
-    # Definir aristas con costos
+    # Define the edges with costs
     aristas = [
         ("A", "B", 2),
         ("A", "C", 3),
@@ -80,29 +80,29 @@ def obtener_mapa_costos() -> tuple:
 
 def obtener_laberinto() -> tuple:
     """
-    Crea un grafo que representa un laberinto en matriz 3x4.
+    Builds a graph that represents a maze as a 3x4 grid.
     
-    Celda válida (1), muro (0):
+    Open cell (1), wall (0):
     
         1 1 0 1
         0 1 1 1
         1 1 0 1
     
-    El grafo conecta celdas válidas adyacentes (4-direcciones).
+    The graph connects adjacent open cells (4 directions).
     
     Returns:
-        (Grafo, inicio, objetivo)
+        (Graph, start, goal)
     """
-    grafo = Grafo("Laberinto 3x4")
+    grafo = Grafo("Maze 3x4")
     
-    # Matriz del laberinto: 1 = camino, 0 = muro
+    # Maze grid: 1 = path, 0 = wall
     laberinto = [
         [1, 1, 0, 1],
         [0, 1, 1, 1],
         [1, 1, 0, 1]
     ]
     
-    # Crear nodos como coordenadas (fila, columna)
+    # Create the nodes as (row, column) coordinates
     nodos_validos = []
     for i in range(len(laberinto)):
         for j in range(len(laberinto[i])):
@@ -111,15 +111,15 @@ def obtener_laberinto() -> tuple:
                 nodos_validos.append((i, j, nodo))
                 grafo.adyacencia[nodo] = []
     
-    # Conectar nodos adyacentes
-    # Direcciones: arriba, abajo, izquierda, derecha
+    # Connect adjacent nodes
+    # Directions: up, down, left, right
     direcciones = [(-1, 0), (1, 0), (0, -1), (0, 1)]
     
     for i, j, nodo_actual in nodos_validos:
         for di, dj in direcciones:
             ni, nj = i + di, j + dj
             
-            # Verificar si la celda vecina es válida
+            # Check whether the neighbor cell is open
             if (0 <= ni < len(laberinto) and 
                 0 <= nj < len(laberinto[0]) and 
                 laberinto[ni][nj] == 1):
@@ -133,17 +133,17 @@ def obtener_laberinto() -> tuple:
 
 def obtener_grafo_simple() -> tuple:
     """
-    Crea un grafo simple para pruebas rápidas.
+    Builds a simple graph for quick tests.
     
-    Estructura:
+    Structure:
         A --- B --- D
         |     |     |
         C --- E --- F
     
     Returns:
-        (Grafo, inicio, objetivo)
+        (Graph, start, goal)
     """
-    grafo = Grafo("Grafo Simple")
+    grafo = Grafo("Simple Graph")
     
     aristas = [
         ("A", "B", 1),

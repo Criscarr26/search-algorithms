@@ -1,19 +1,19 @@
-"""Clase Grafo para representar gratos de manera estructurada."""
+"""Graph class to represent graphs in a structured way."""
 
 from typing import Dict, List, Tuple, Optional
 
 
 class Grafo:
     """
-    Clase para representar un grafo no dirigido con costos opcionales.
+    Represents an undirected graph with optional costs.
     """
     
-    def __init__(self, nombre: str = "Grafo"):
+    def __init__(self, nombre: str = "Graph"):
         """
-        Inicializar el grafo.
+        Initialize the graph.
         
         Args:
-            nombre: Nombre descriptivo del grafo
+            nombre: Descriptive name of the graph
         """
         self.nombre = nombre
         self.adyacencia: Dict[str, List[str]] = {}
@@ -22,53 +22,53 @@ class Grafo:
     def agregar_arista(self, origen: str, destino: str, costo: float = 1, 
                        dirigido: bool = False):
         """
-        Agregar una arista entre dos nodos.
+        Add an edge between two nodes.
         
         Args:
-            origen: Nodo de origen
-            destino: Nodo de destino
-            costo: Peso/costo de la arista
-            dirigido: Si False, agrega arista bidireccional
+            origen: Source node
+            destino: Target node
+            costo: Weight/cost of the edge
+            dirigido: If False, adds a two-way edge
         """
-        # Agregar nodos si no existen
+        # Add the nodes if they do not exist
         if origen not in self.adyacencia:
             self.adyacencia[origen] = []
         if destino not in self.adyacencia:
             self.adyacencia[destino] = []
         
-        # Agregar arista
+        # Add the edge
         if destino not in self.adyacencia[origen]:
             self.adyacencia[origen].append(destino)
         self.costos[(origen, destino)] = costo
         
-        # Agregar arista inversa si no es dirigida
+        # Add the reverse edge if it is undirected
         if not dirigido:
             if origen not in self.adyacencia[destino]:
                 self.adyacencia[destino].append(origen)
             self.costos[(destino, origen)] = costo
     
     def obtener_vecinos(self, nodo: str) -> List[str]:
-        """Obtener lista de vecinos de un nodo."""
+        """Get the list of neighbors of a node."""
         return self.adyacencia.get(nodo, [])
     
     def obtener_costo(self, origen: str, destino: str) -> float:
-        """Obtener costo de una arista."""
+        """Get the cost of an edge."""
         return self.costos.get((origen, destino), 1)
     
     def contiene_nodo(self, nodo: str) -> bool:
-        """Verificar si un nodo existe en el grafo."""
+        """Check whether a node exists in the graph."""
         return nodo in self.adyacencia
     
     def obtener_nodos(self) -> List[str]:
-        """Obtener lista de todos los nodos."""
+        """Get the list of all nodes."""
         return list(self.adyacencia.keys())
     
     def __str__(self) -> str:
-        """Representación en string del grafo."""
+        """String representation of the graph."""
         lineas = [f"\n{'='*50}"]
-        lineas.append(f"Grafo: {self.nombre}")
-        lineas.append(f"Nodos: {', '.join(self.obtener_nodos())}")
-        lineas.append(f"Cantidad de nodos: {len(self.adyacencia)}")
+        lineas.append(f"Graph: {self.nombre}")
+        lineas.append(f"Nodes: {', '.join(self.obtener_nodos())}")
+        lineas.append(f"Number of nodes: {len(self.adyacencia)}")
         lineas.append(f"{'='*50}\n")
         
         for nodo in sorted(self.adyacencia.keys()):

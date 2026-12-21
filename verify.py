@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Script simple para verificar que todos los módulos se importan correctamente."""
+"""Simple script that checks every module imports correctly."""
 
 try:
     from algorithms import (
@@ -9,27 +9,27 @@ try:
         busqueda_profundizacion_iterativa,
         busqueda_costo_uniforme
     )
-    print("✓ Algoritmos importados correctamente")
+    print("✓ Algorithms imported")
     
     from problems import obtener_grafo_ciudades, obtener_mapa_costos, obtener_laberinto, obtener_grafo_simple
-    print("✓ Casos de prueba importados correctamente")
+    print("✓ Test cases imported")
     
     from visualization import VisualizadorBusqueda
-    print("✓ Visualizador importado correctamente")
+    print("✓ Visualizer imported")
     
-    # Prueba rápida de un algoritmo
+    # Quick test of one algorithm
     grafo, inicio, objetivo = obtener_grafo_simple()
     camino, explorados, num_explorados = busqueda_amplitud(grafo.adyacencia, inicio, objetivo)
     
     print("\n" + "="*50)
-    print("PRUEBA RÁPIDA: BFS en Grafo Simple")
+    print("QUICK TEST: BFS on the Simple Graph")
     print("="*50)
-    print(f"Inicio: {inicio}")
-    print(f"Objetivo: {objetivo}")
-    print(f"Camino encontrado: {camino}")
-    print(f"Nodos explorados: {sorted(list(explorados))}")
-    print(f"Total nodos explorados: {num_explorados}")
-    print("\n✓ ¡Todo funciona correctamente!")
+    print(f"Start: {inicio}")
+    print(f"Goal: {objetivo}")
+    print(f"Path found: {camino}")
+    print(f"Explored nodes: {sorted(list(explorados))}")
+    print(f"Total explored nodes: {num_explorados}")
+    print("\n✓ Everything works!")
     
 except Exception as e:
     print(f"❌ Error: {e}")

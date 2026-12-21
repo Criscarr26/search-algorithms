@@ -1,4 +1,4 @@
-"""Paquete de algoritmos de búsqueda desinformada."""
+"""Package of uninformed search algorithms."""
 
 from .bfs import busqueda_amplitud
 from .dfs import busqueda_profundidad

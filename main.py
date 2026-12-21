@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Programa Principal: Comparación de Algoritmos de Búsqueda Desinformada
+Main program: comparing uninformed search algorithms
 
-Este programa demuestra la implementación y comparación de cinco algoritmos
-de búsqueda desinformada en diferentes tipos de problemas.
+This program shows the implementation and comparison of five uninformed
+search algorithms on different kinds of problems.
 
-Estructura:
-- Algoritmos: BFS, DFS, DLS, IDS, UCS
-- Problemas: Ciudades, Mapa de costos, Laberinto
+Structure:
+- Algorithms: BFS, DFS, DLS, IDS, UCS
+- Problems: Cities, Cost map, Maze
 """
 
 from algorithms import (
@@ -22,11 +22,11 @@ from visualization import ejecutar_comparacion_algoritmos, VisualizadorBusqueda
 
 
 def main():
-    """Función principal del programa."""
+    """Program entry point."""
     
     visualizador = VisualizadorBusqueda()
     
-    # Diccionario con todas las funciones de algoritmos
+    # Dictionary with every algorithm function
     algoritmos = {
         'bfs': busqueda_amplitud,
         'dfs': busqueda_profundidad,
@@ -35,57 +35,57 @@ def main():
         'ucs': busqueda_costo_uniforme
     }
     
-    # Mostrar menú
+    # Show the menu
     while True:
-        visualizador.mostrar_titulo("ALGORITMOS DE BÚSQUEDA DESINFORMADA")
+        visualizador.mostrar_titulo("UNINFORMED SEARCH ALGORITHMS")
         
-        print("\nSelecciona un problema de prueba:\n")
-        print("1. Grafo Simple (Para pruebas rápidas)")
-        print("2. Ruta de Ciudades (Búsqueda de ruta con distancias)")
-        print("3. Mapa con Costos (Árbol con pesos variables)")
-        print("4. Laberinto (Matriz de maze)")
-        print("5. Salir\n")
+        print("\nChoose a test problem:\n")
+        print("1. Simple Graph (for quick tests)")
+        print("2. City Route (route search with distances)")
+        print("3. Cost Map (tree with varying weights)")
+        print("4. Maze (grid maze)")
+        print("5. Exit\n")
         
-        opcion = input("Ingresa tu opción (1-5): ").strip()
+        opcion = input("Enter your choice (1-5): ").strip()
         
         if opcion == '1':
-            visualizador.mostrar_titulo("GRAFO SIMPLE")
+            visualizador.mostrar_titulo("SIMPLE GRAPH")
             grafo, inicio, objetivo = obtener_grafo_simple()
             print(grafo)
-            print(f"📍 Buscando ruta desde: {inicio} → {objetivo}\n")
+            print(f"📍 Searching for a route: {inicio} → {objetivo}\n")
             ejecutar_comparacion_algoritmos(grafo, inicio, objetivo, algoritmos)
             
         elif opcion == '2':
-            visualizador.mostrar_titulo("RUTA DE CIUDADES")
+            visualizador.mostrar_titulo("CITY ROUTE")
             grafo, inicio, objetivo = obtener_grafo_ciudades()
             print(grafo)
-            print(f"📍 Buscando ruta desde: {inicio} → {objetivo}\n")
+            print(f"📍 Searching for a route: {inicio} → {objetivo}\n")
             ejecutar_comparacion_algoritmos(grafo, inicio, objetivo, algoritmos)
             
         elif opcion == '3':
-            visualizador.mostrar_titulo("MAPA CON COSTOS")
+            visualizador.mostrar_titulo("COST MAP")
             grafo, inicio, objetivo = obtener_mapa_costos()
             print(grafo)
-            print(f"📍 Buscando camino desde: {inicio} → {objetivo}\n")
+            print(f"📍 Searching for a path: {inicio} → {objetivo}\n")
             ejecutar_comparacion_algoritmos(grafo, inicio, objetivo, algoritmos)
             
         elif opcion == '4':
-            visualizador.mostrar_titulo("LABERINTO")
+            visualizador.mostrar_titulo("MAZE")
             grafo, inicio, objetivo = obtener_laberinto()
             print(grafo)
-            print(f"📍 Buscando salida desde: {inicio} → {objetivo}\n")
+            print(f"📍 Searching for the exit: {inicio} → {objetivo}\n")
             ejecutar_comparacion_algoritmos(grafo, inicio, objetivo, algoritmos)
             
         elif opcion == '5':
-            visualizador.mostrar_titulo("¡Hasta luego!")
+            visualizador.mostrar_titulo("Goodbye!")
             break
         
         else:
-            print("\n❌ Opción no válida. Intenta de nuevo.\n")
+            print("\n❌ Invalid choice. Try again.\n")
             continue
         
-        # Preguntar si continuar
-        input("\nPresiona Enter para continuar...")
+        # Ask whether to continue
+        input("\nPress Enter to continue...")
 
 
 if __name__ == "__main__":

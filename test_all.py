@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Script de pruebas no interactivo para verificar todos los algoritmos.
+Non-interactive test script that checks every algorithm.
 
-Ejecuta los cinco algoritmos sobre los cuatro casos de prueba y comprueba que
-los caminos devueltos son válidos. Termina con código de salida 1 si alguna
-comprobación falla, para que pueda usarse en integración continua.
+Runs the five algorithms on the four test cases and checks that the
+returned paths are valid. It exits with code 1 if any check fails, so it
+can be used in continuous integration.
 
-    python test_all.py            # ejecuta y verifica
-    python test_all.py --pausar   # se detiene entre casos (modo demo)
+    python test_all.py            # run and check
+    python test_all.py --pause    # stop between cases (demo mode)
 """
 
 import sys
@@ -32,31 +32,31 @@ ALGORITMOS = {
 
 
 def pausar(activada: bool) -> None:
-    """Espera al usuario sólo si se pidió pausar y hay alguien escuchando.
+    """Waits for the user only if a pause was requested and someone is listening.
 
-    Sin la comprobación de `isatty`, ejecutar el script desde otro script o
-    desde CI abortaba con EOFError, que es justo lo contrario de lo que
-    promete el nombre del archivo.
+    Without the `isatty` check, running the script from another script or
+    from CI aborted with EOFError, the exact opposite of what the file
+    name promises.
     """
     if activada and sys.stdin is not None and sys.stdin.isatty():
-        input("\nPresiona Enter para continuar...\n")
+        input("\nPress Enter to continue...\n")
 
 
 def camino_es_valido(camino, grafo, inicio, objetivo) -> str:
-    """Devuelve una cadena vacía si el camino es correcto, o el motivo del fallo."""
+    """Returns an empty string if the path is correct, or the reason it failed."""
     if camino is None:
-        return "no encontró camino"
+        return "found no path"
     if not camino:
-        return "devolvió un camino vacío"
+        return "returned an empty path"
     if camino[0] != inicio:
-        return f"empieza en {camino[0]} y no en {inicio}"
+        return f"starts at {camino[0]}, not at {inicio}"
     if camino[-1] != objetivo:
-        return f"termina en {camino[-1]} y no en {objetivo}"
+        return f"ends at {camino[-1]}, not at {objetivo}"
     for origen, destino in zip(camino, camino[1:]):
         if destino not in grafo.obtener_vecinos(origen):
-            return f"salta de {origen} a {destino}, que no son vecinos"
+            return f"jumps from {origen} to {destino}, which are not neighbors"
     if len(set(camino)) != len(camino):
-        return "repite nodos: no es un camino simple"
+        return "repeats nodes: not a simple path"
     return ""
 
 
@@ -68,10 +68,10 @@ def costo_del_camino(camino, grafo) -> float:
 
 
 def probar_caso(nombre_caso, grafo, inicio, objetivo, pausa: bool) -> list:
-    """Ejecuta el caso y devuelve la lista de fallos encontrados."""
+    """Runs the case and returns the list of failures found."""
     visualizador = VisualizadorBusqueda()
     visualizador.mostrar_titulo(nombre_caso)
-    print(f"Objetivo: {inicio} -> {objetivo}\n")
+    print(f"Goal: {inicio} -> {objetivo}\n")
 
     resultados = ejecutar_comparacion_algoritmos(grafo, inicio, objetivo, ALGORITMOS)
     fallos = []
@@ -87,22 +87,22 @@ def probar_caso(nombre_caso, grafo, inicio, objetivo, pausa: bool) -> list:
         if not camino_es_valido(datos['camino'], grafo, inicio, objetivo)
     }
 
-    # BFS e IDS son óptimos en número de aristas: deben coincidir en longitud.
+    # BFS and IDS are optimal in number of edges: their lengths must match.
     if 'BFS' in validos and 'IDS' in validos:
         if len(validos['BFS']) != len(validos['IDS']):
             fallos.append(
-                f"{nombre_caso}: BFS ({len(validos['BFS'])} nodos) e IDS "
-                f"({len(validos['IDS'])} nodos) deberían dar caminos igual de cortos"
+                f"{nombre_caso}: BFS ({len(validos['BFS'])} nodes) and IDS "
+                f"({len(validos['IDS'])} nodes) should give equally short paths"
             )
 
-    # UCS es óptimo en costo: ningún otro camino puede salir más barato.
+    # UCS is cost-optimal: no other path can be cheaper.
     if 'UCS' in validos:
         costo_ucs = costo_del_camino(validos['UCS'], grafo)
         for nombre, camino in validos.items():
             if nombre != 'UCS' and costo_del_camino(camino, grafo) < costo_ucs - 1e-9:
                 fallos.append(
-                    f"{nombre_caso}: {nombre} encontró un camino más barato "
-                    f"({costo_del_camino(camino, grafo)}) que UCS ({costo_ucs})"
+                    f"{nombre_caso}: {nombre} found a cheaper path "
+                    f"({costo_del_camino(camino, grafo)}) than UCS ({costo_ucs})"
                 )
 
     pausar(pausa)
@@ -110,18 +110,18 @@ def probar_caso(nombre_caso, grafo, inicio, objetivo, pausa: bool) -> list:
 
 
 def main() -> int:
-    pausa = "--pausar" in sys.argv
+    pausa = "--pause" in sys.argv or "--pausar" in sys.argv
 
     print("=" * 80)
-    print("PRUEBA COMPLETA DE ALGORITMOS DE BÚSQUEDA DESINFORMADA")
+    print("FULL TEST OF THE UNINFORMED SEARCH ALGORITHMS")
     print("=" * 80)
     pausar(pausa)
 
     casos = [
-        ("1. GRAFO SIMPLE", obtener_grafo_simple),
-        ("2. RUTA DE CIUDADES", obtener_grafo_ciudades),
-        ("3. MAPA CON COSTOS", obtener_mapa_costos),
-        ("4. LABERINTO", obtener_laberinto),
+        ("1. SIMPLE GRAPH", obtener_grafo_simple),
+        ("2. CITY ROUTE", obtener_grafo_ciudades),
+        ("3. COST MAP", obtener_mapa_costos),
+        ("4. MAZE", obtener_laberinto),
     ]
 
     fallos = []
@@ -131,14 +131,14 @@ def main() -> int:
 
     print("\n" + "=" * 80)
     if fallos:
-        print(f"FALLARON {len(fallos)} COMPROBACIONES")
+        print(f"{len(fallos)} CHECKS FAILED")
         for fallo in fallos:
             print(f"  - {fallo}")
         print("=" * 80 + "\n")
         return 1
 
-    print(f"PRUEBAS COMPLETADAS: {len(casos)} casos x {len(ALGORITMOS)} algoritmos, "
-          "todos los caminos verificados")
+    print(f"TESTS COMPLETE: {len(casos)} cases x {len(ALGORITMOS)} algorithms, "
+          "every path checked")
     print("=" * 80 + "\n")
     return 0
 

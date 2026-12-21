@@ -1,14 +1,14 @@
-"""Módulo de visualización de resultados de búsqueda."""
+"""Module that displays search results."""
 
 from typing import List, Dict, Tuple, Optional, Set
 from datetime import datetime
 
 
 class VisualizadorBusqueda:
-    """Clase para visualizar resultados de búsqueda de forma estructurada."""
+    """Displays search results in a structured way."""
     
     def __init__(self):
-        """Inicializar el visualizador."""
+        """Initialize the visualizer."""
         self.colores = {
             'rojo': '\033[91m',
             'verde': '\033[92m',
@@ -22,14 +22,14 @@ class VisualizadorBusqueda:
         }
     
     def _colorear(self, texto: str, color: str = 'blanco', negrita: bool = False) -> str:
-        """Aplicar color a texto."""
+        """Apply a color to text."""
         color_code = self.colores.get(color, '')
         negrita_code = self.colores['negrita'] if negrita else ''
         reset_code = self.colores['reset']
         return f"{negrita_code}{color_code}{texto}{reset_code}"
     
     def mostrar_titulo(self, titulo: str):
-        """Mostrar un título destacado."""
+        """Show a highlighted title."""
         barra = "=" * (len(titulo) + 4)
         print(f"\n{self._colorear(barra, 'azul', negrita=True)}")
         print(self._colorear(f"  {titulo}  ", 'azul', negrita=True))
@@ -39,50 +39,50 @@ class VisualizadorBusqueda:
                                    nodos_explorados: Set[str], num_explorados: int, 
                                    costo: Optional[float] = None, tiempo: Optional[float] = None):
         """
-        Mostrar resultado de una búsqueda.
+        Show the result of one search.
         
         Args:
-            nombre_algoritmo: Nombre del algoritmo usado
-            camino: Lista de nodos del camino encontrado
-            nodos_explorados: Conjunto de nodos explorados
-            num_explorados: Número de nodos explorados
-            costo: Costo total (si aplica)
-            tiempo: Tiempo de ejecución en segundos
+            nombre_algoritmo: Name of the algorithm used
+            camino: List of nodes in the path found
+            nodos_explorados: Set of explored nodes
+            num_explorados: Number of explored nodes
+            costo: Total cost (if it applies)
+            tiempo: Run time in seconds
         """
         print(self._colorear(f"\n▶ {nombre_algoritmo}:", 'magenta', negrita=True))
         
         if camino:
-            print(self._colorear("✓ Camino encontrado:", 'verde'))
+            print(self._colorear("✓ Path found:", 'verde'))
             camino_str = " → ".join(camino)
             print(f"  {self._colorear(camino_str, 'verde')}")
-            print(f"  Longitud del camino: {self._colorear(str(len(camino)), 'verde')}")
+            print(f"  Path length: {self._colorear(str(len(camino)), 'verde')}")
             
             if costo is not None:
-                print(f"  Costo total: {self._colorear(f'{costo:.2f}', 'verde')}")
+                print(f"  Total cost: {self._colorear(f'{costo:.2f}', 'verde')}")
         else:
-            print(self._colorear("✗ No se encontró camino", 'rojo'))
+            print(self._colorear("✗ No path found", 'rojo'))
         
-        print(f"  Nodos explorados: {self._colorear(str(num_explorados), 'amarillo')}")
+        print(f"  Explored nodes: {self._colorear(str(num_explorados), 'amarillo')}")
         
         if tiempo is not None:
-            print(f"  Tiempo de ejecución: {self._colorear(f'{tiempo*1000:.4f}ms', 'cian')}")
+            print(f"  Run time: {self._colorear(f'{tiempo*1000:.4f}ms', 'cian')}")
         
-        # Mostrar lista de nodos explorados
+        # Show the list of explored nodes
         nodos_lista = sorted(list(nodos_explorados))
-        print(f"  Nodos explorados: {', '.join(nodos_lista)}")
+        print(f"  Explored nodes: {', '.join(nodos_lista)}")
     
     def mostrar_comparativa(self, resultados: Dict[str, Dict]):
         """
-        Mostrar comparativa de todos los algoritmos.
+        Show a comparison of every algorithm.
         
         Args:
-            resultados: Diccionario con resultados de cada algoritmo
+            resultados: Dictionary with each algorithm's results
         """
         print(self._colorear("\n" + "="*80, 'amarillo', negrita=True))
-        print(self._colorear("COMPARATIVA DE ALGORITMOS", 'amarillo', negrita=True))
+        print(self._colorear("ALGORITHM COMPARISON", 'amarillo', negrita=True))
         print(self._colorear("="*80 + "\n", 'amarillo', negrita=True))
         
-        # Encabezados
+        # Headers
         ancho_algoritmo = 25
         ancho_camino = 12
         ancho_explorados = 12
@@ -90,24 +90,24 @@ class VisualizadorBusqueda:
         ancho_tiempo = 12
         
         encabezado = (
-            f"{'Algoritmo':<{ancho_algoritmo}} | "
-            f"{'Camino encontrado':<{ancho_camino}} | "
-            f"{'Nodos explorados':<{ancho_explorados}} | "
-            f"{'Costo':<{ancho_costo}} | "
-            f"{'Tiempo (ms)':<{ancho_tiempo}}"
+            f"{'Algorithm':<{ancho_algoritmo}} | "
+            f"{'Path found':<{ancho_camino}} | "
+            f"{'Explored nodes':<{ancho_explorados}} | "
+            f"{'Cost':<{ancho_costo}} | "
+            f"{'Time (ms)':<{ancho_tiempo}}"
         )
         
         print(self._colorear(encabezado, 'azul', negrita=True))
         print(self._colorear("-" * len(encabezado), 'azul'))
         
-        # Filas
+        # Rows
         for algoritmo, datos in resultados.items():
-            camino_encontrado = "Sí" if datos['camino'] else "No"
+            camino_encontrado = "Yes" if datos['camino'] else "No"
             nodos = datos['nodos_explorados']
             costo_str = f"{datos['costo']:.2f}" if datos['costo'] is not None else "N/A"
             tiempo_str = f"{datos['tiempo']*1000:.4f}" if datos['tiempo'] is not None else "N/A"
             
-            # Colorear según resultado
+            # Color by result
             color_resultado = 'verde' if datos['camino'] else 'rojo'
             
             linea = (
@@ -122,35 +122,35 @@ class VisualizadorBusqueda:
         print()
     
     def mostrar_grafo_info(self, nombre: str, nodos: List[str], cantidad_aristas: int):
-        """Mostrar información del grafo."""
-        print(self._colorear(f"\n📊 Información del Grafo: {nombre}", 'cian', negrita=True))
-        print(f"   Nodos: {', '.join(nodos)}")
-        print(f"   Total de nodos: {len(nodos)}")
-        print(f"   Total de aristas: {cantidad_aristas}\n")
+        """Show information about the graph."""
+        print(self._colorear(f"\n📊 Graph information: {nombre}", 'cian', negrita=True))
+        print(f"   Nodes: {', '.join(nodos)}")
+        print(f"   Total nodes: {len(nodos)}")
+        print(f"   Total edges: {cantidad_aristas}\n")
 
 
 def ejecutar_comparacion_algoritmos(grafo, inicio: str, objetivo: str, 
                                     algoritmos_importados: Dict):
     """
-    Ejecutar todos los algoritmos y mostrar comparativa.
+    Run every algorithm and show the comparison.
     
     Args:
-        grafo: Objeto Grafo
-        inicio: Nodo de inicio
-        objetivo: Nodo objetivo
-        algoritmos_importados: Diccionario con funciones de algoritmos
+        grafo: Grafo object
+        inicio: Start node
+        objetivo: Goal node
+        algoritmos_importados: Dictionary with the algorithm functions
     
     Returns:
-        Diccionario con resultados
+        Dictionary with the results
     """
     import time
     
     visualizador = VisualizadorBusqueda()
     resultados = {}
     
-    # Información del grafo
+    # Graph information
     nodos = grafo.obtener_nodos()
-    aristas = len(grafo.costos) // 2  # Las aristas no dirigidas contan doble
+    aristas = len(grafo.costos) // 2  # Undirected edges count twice
     visualizador.mostrar_grafo_info(grafo.nombre, nodos, aristas)
     
     # BFS
@@ -161,7 +161,7 @@ def ejecutar_comparacion_algoritmos(grafo, inicio: str, objetivo: str,
     tiempo_bfs = time.time() - inicio_tiempo
     
     visualizador.mostrar_resultado_busqueda(
-        "BFS (Búsqueda en Amplitud)", camino_bfs, explorados_bfs, num_exp_bfs, 
+        "BFS (Breadth-First Search)", camino_bfs, explorados_bfs, num_exp_bfs,
         tiempo=tiempo_bfs
     )
     resultados['BFS'] = {
@@ -179,7 +179,7 @@ def ejecutar_comparacion_algoritmos(grafo, inicio: str, objetivo: str,
     tiempo_dfs = time.time() - inicio_tiempo
     
     visualizador.mostrar_resultado_busqueda(
-        "DFS (Búsqueda en Profundidad)", camino_dfs, explorados_dfs, num_exp_dfs,
+        "DFS (Depth-First Search)", camino_dfs, explorados_dfs, num_exp_dfs,
         tiempo=tiempo_dfs
     )
     resultados['DFS'] = {
@@ -198,7 +198,7 @@ def ejecutar_comparacion_algoritmos(grafo, inicio: str, objetivo: str,
     tiempo_dls = time.time() - inicio_tiempo
     
     visualizador.mostrar_resultado_busqueda(
-        f"DLS (Búsqueda en Profundidad Limitada, límite={limite})", 
+        f"DLS (Depth-Limited Search, limit={limite})",
         camino_dls, explorados_dls, num_exp_dls,
         tiempo=tiempo_dls
     )
@@ -217,7 +217,7 @@ def ejecutar_comparacion_algoritmos(grafo, inicio: str, objetivo: str,
     tiempo_ids = time.time() - inicio_tiempo
     
     visualizador.mostrar_resultado_busqueda(
-        "IDS (Profundización Iterativa)", camino_ids, explorados_ids, num_exp_ids,
+        "IDS (Iterative Deepening)", camino_ids, explorados_ids, num_exp_ids,
         tiempo=tiempo_ids
     )
     resultados['IDS'] = {
@@ -235,7 +235,7 @@ def ejecutar_comparacion_algoritmos(grafo, inicio: str, objetivo: str,
     tiempo_ucs = time.time() - inicio_tiempo
     
     visualizador.mostrar_resultado_busqueda(
-        "UCS (Costo Uniforme)", camino_ucs, explorados_ucs, num_exp_ucs,
+        "UCS (Uniform Cost)", camino_ucs, explorados_ucs, num_exp_ucs,
         costo=costo_ucs, tiempo=tiempo_ucs
     )
     resultados['UCS'] = {
@@ -245,7 +245,7 @@ def ejecutar_comparacion_algoritmos(grafo, inicio: str, objetivo: str,
         'tiempo': tiempo_ucs
     }
     
-    # Mostrar comparativa
+    # Show the comparison
     visualizador.mostrar_comparativa(resultados)
     
     return resultados

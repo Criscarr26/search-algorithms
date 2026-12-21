@@ -67,6 +67,7 @@ search-algorithms/
 ├── requirements-dev.txt # Test dependencies
 ├── test_all.py         # Checks paths and optimality over all examples
 ├── verify.py           # Import and BFS smoke check
+├── QUICK_GUIDE.py      # Prints a quick-start guide
 ├── tests/              # Invalid-input regression tests
 └── README.md          # This file
 ```

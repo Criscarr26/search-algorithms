@@ -1,13 +1,13 @@
 """
-Búsqueda en Profundidad (DFS - Depth-First Search)
+Depth-First Search (DFS)
 
-Explora el grafo bajando lo más profundo posible antes de retroceder.
-Utiliza una pila (stack) para llevar el control de los nodos.
+Explores the graph going as deep as possible before backtracking.
+It uses a stack to keep track of the nodes.
 
-Características:
-- Completa: encontrará solución si existe (en grafos finitos)
-- NO óptima: puede encontrar soluciones no óptimas
-- Complejidad espacial: O(b*d) donde b es el factor de ramificación
+Properties:
+- Complete: it finds a solution if one exists (in finite graphs)
+- NOT optimal: it can find non-optimal solutions
+- Space complexity: O(b*d), where b is the branching factor
 """
 
 from typing import List, Tuple, Dict, Set, Optional
@@ -15,22 +15,22 @@ from typing import List, Tuple, Dict, Set, Optional
 
 def busqueda_profundidad(grafo: Dict, inicio: str, objetivo: str) -> Tuple[Optional[List[str]], Set[str], int]:
     """
-    Implementa Búsqueda en Profundidad (DFS) de forma iterativa con pila explícita.
+    Runs Depth-First Search (DFS) iteratively with an explicit stack.
     
     Args:
-        grafo: Diccionario con estructura {nodo: [nodos_vecinos]}
-        inicio: Nodo de partida
-        objetivo: Nodo objetivo a alcanzar
+        grafo: Dictionary shaped {node: [neighbor_nodes]}
+        inicio: Start node
+        objetivo: Goal node to reach
     
     Returns:
-        Tuple con:
-        - Lista de nodos que forman el camino (None si no existe)
-        - Conjunto de nodos explorados
-        - Número de nodos explorados
+        Tuple with:
+        - List of nodes that form the path (None if there is none)
+        - Set of explored nodes
+        - Number of explored nodes
     """
     
-    # Inicializar estructuras
-    pila = [inicio]  # Pila para implementar LIFO
+    # Initialize structures
+    pila = [inicio]  # Stack for LIFO order
     visitados = {inicio}
     padres = {inicio: None}
     nodos_explorados = set()
@@ -39,9 +39,9 @@ def busqueda_profundidad(grafo: Dict, inicio: str, objetivo: str) -> Tuple[Optio
         nodo_actual = pila.pop()
         nodos_explorados.add(nodo_actual)
         
-        # Verificar si encontramos el objetivo
+        # Check whether we reached the goal
         if nodo_actual == objetivo:
-            # Reconstruir camino
+            # Rebuild the path
             camino = []
             nodo = objetivo
             while nodo is not None:
@@ -50,7 +50,7 @@ def busqueda_profundidad(grafo: Dict, inicio: str, objetivo: str) -> Tuple[Optio
             camino.reverse()
             return camino, nodos_explorados, len(nodos_explorados)
         
-        # Explorar vecinos (en orden inverso para mantener orden consistente)
+        # Explore neighbors (in reverse so the order stays consistent)
         if nodo_actual in grafo:
             for vecino in reversed(grafo[nodo_actual]):
                 if vecino not in visitados:
@@ -58,7 +58,7 @@ def busqueda_profundidad(grafo: Dict, inicio: str, objetivo: str) -> Tuple[Optio
                     padres[vecino] = nodo_actual
                     pila.append(vecino)
     
-    # No se encontró camino
+    # No path found
     return None, nodos_explorados, len(nodos_explorados)
 
 
@@ -66,18 +66,18 @@ def busqueda_profundidad_recursiva(grafo: Dict, nodo: str, objetivo: str,
                                     visitados: Set[str], padres: Dict,
                                     nodos_explorados: Set[str]) -> bool:
     """
-    Versión recursiva de DFS (uso alternativo).
+    Recursive version of DFS (alternative use).
     
     Args:
-        grafo: Diccionario con estructura del grafo
-        nodo: Nodo actual siendo explorado
-        objetivo: Nodo objetivo
-        visitados: Conjunto de nodos ya visitados
-        padres: Diccionario para rastrear el camino
-        nodos_explorados: Conjunto de nodos explorados
+        grafo: Dictionary with the graph structure
+        nodo: Node currently being explored
+        objetivo: Goal node
+        visitados: Set of nodes already visited
+        padres: Dictionary to trace the path
+        nodos_explorados: Set of explored nodes
     
     Returns:
-        True si encontró el objetivo, False en caso contrario
+        True if it found the goal, False otherwise
     """
     visitados.add(nodo)
     nodos_explorados.add(nodo)

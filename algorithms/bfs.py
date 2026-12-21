@@ -1,13 +1,13 @@
 """
-Búsqueda Primero en Amplitud (BFS - Breadth-First Search)
+Breadth-First Search (BFS)
 
-Explora el grafo nivel por nivel, visitando todos los nodos a distancia k
-antes de visitar nodos a distancia k+1.
+Explores the graph level by level, visiting every node at distance k
+before visiting nodes at distance k+1.
 
-Características:
-- Completa: encontrará solución si existe
-- Óptima: encuentra la solución con menos aristas (si todos los costos son iguales)
-- Complejidad espacial: O(b^d) donde b es el factor de ramificación y d es la profundidad
+Properties:
+- Complete: it finds a solution if one exists
+- Optimal: it finds the solution with the fewest edges (if all costs are equal)
+- Space complexity: O(b^d), where b is the branching factor and d is the depth
 """
 
 from collections import deque
@@ -16,22 +16,22 @@ from typing import List, Tuple, Dict, Set, Optional
 
 def busqueda_amplitud(grafo: Dict, inicio: str, objetivo: str) -> Tuple[Optional[List[str]], Set[str], int]:
     """
-    Implementa Búsqueda en Amplitud (BFS).
+    Runs Breadth-First Search (BFS).
     
     Args:
-        grafo: Diccionario con estructura {nodo: [nodos_vecinos]}
-        inicio: Nodo de partida
-        objetivo: Nodo objetivo a alcanzar
+        grafo: Dictionary shaped {node: [neighbor_nodes]}
+        inicio: Start node
+        objetivo: Goal node to reach
     
     Returns:
-        Tuple con:
-        - Lista de nodos que forman el camino (None si no existe)
-        - Conjunto de nodos explorados
-        - Número de nodos explorados
+        Tuple with:
+        - List of nodes that form the path (None if there is none)
+        - Set of explored nodes
+        - Number of explored nodes
     """
     
-    # Inicializar estructuras
-    cola = deque([inicio])  # Cola para implementar FIFO
+    # Initialize structures
+    cola = deque([inicio])  # Queue for FIFO order
     visitados = {inicio}
     padres = {inicio: None}
     nodos_explorados = set()
@@ -40,9 +40,9 @@ def busqueda_amplitud(grafo: Dict, inicio: str, objetivo: str) -> Tuple[Optional
         nodo_actual = cola.popleft()
         nodos_explorados.add(nodo_actual)
         
-        # Verificar si encontramos el objetivo
+        # Check whether we reached the goal
         if nodo_actual == objetivo:
-            # Reconstruir camino
+            # Rebuild the path
             camino = []
             nodo = objetivo
             while nodo is not None:
@@ -51,7 +51,7 @@ def busqueda_amplitud(grafo: Dict, inicio: str, objetivo: str) -> Tuple[Optional
             camino.reverse()
             return camino, nodos_explorados, len(nodos_explorados)
         
-        # Explorar vecinos
+        # Explore neighbors
         if nodo_actual in grafo:
             for vecino in grafo[nodo_actual]:
                 if vecino not in visitados:
@@ -59,5 +59,5 @@ def busqueda_amplitud(grafo: Dict, inicio: str, objetivo: str) -> Tuple[Optional
                     padres[vecino] = nodo_actual
                     cola.append(vecino)
     
-    # No se encontró camino
+    # No path found
     return None, nodos_explorados, len(nodos_explorados)

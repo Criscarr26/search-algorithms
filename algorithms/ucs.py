@@ -1,13 +1,13 @@
 """
-Búsqueda de Costo Uniforme (UCS - Uniform Cost Search)
+Uniform Cost Search (UCS)
 
-Es una generalización de BFS que explora nodos en orden de su costo acumulado.
-Utiliza una cola de prioridad para siempre expandir el nodo de menor costo.
+A generalization of BFS that explores nodes in order of their accumulated cost.
+It uses a priority queue to always expand the cheapest node.
 
-Características:
-- Completa: encontrará solución si existe
-- Óptima: encuentra la solución de menor costo
-- Complejidad espacial y temporal: depende de la función de costo
+Properties:
+- Complete: it finds a solution if one exists
+- Optimal: it finds the lowest-cost solution
+- Space and time complexity: depend on the cost function
 """
 
 import heapq
@@ -19,20 +19,20 @@ from typing import List, Tuple, Dict, Set, Optional
 def busqueda_costo_uniforme(grafo: Dict, costos: Dict, inicio: str, 
                              objetivo: str) -> Tuple[Optional[List[str]], Set[str], int, Optional[float]]:
     """
-    Implementa Búsqueda de Costo Uniforme (UCS).
+    Runs Uniform Cost Search (UCS).
     
     Args:
-        grafo: Diccionario con estructura {nodo: [nodos_vecinos]}
-        costos: Diccionario con estructura {(nodo_a, nodo_b): costo}
-        inicio: Nodo de partida
-        objetivo: Nodo objetivo a alcanzar
+        grafo: Dictionary shaped {node: [neighbor_nodes]}
+        costos: Dictionary shaped {(node_a, node_b): cost}
+        inicio: Start node
+        objetivo: Goal node to reach
     
     Returns:
-        Tuple con:
-        - Lista de nodos que forman el camino (None si no existe)
-        - Conjunto de nodos explorados
-        - Número de nodos explorados
-        - Costo total del camino (None si no existe)
+        Tuple with:
+        - List of nodes that form the path (None if there is none)
+        - Set of explored nodes
+        - Number of explored nodes
+        - Total path cost (None if there is none)
     """
     
     # UCS relies on non-negative finite edge costs (Dijkstra's invariant).
@@ -49,10 +49,10 @@ def busqueda_costo_uniforme(grafo: Dict, costos: Dict, inicio: str,
                     f"Edge cost for {origen!r} -> {destino!r} must be a finite, non-negative number."
                 )
 
-    # Inicializar estructuras
-    # Heap: (costo_acumulado, nodo)
+    # Initialize structures
+    # Heap: (accumulated_cost, node)
     heap = [(0, inicio)]
-    costo_g = {inicio: 0}  # Costo desde el inicio
+    costo_g = {inicio: 0}  # Cost from the start
     padres = {inicio: None}
     nodos_explorados = set()
     visitados = set()
@@ -60,16 +60,16 @@ def busqueda_costo_uniforme(grafo: Dict, costos: Dict, inicio: str,
     while heap:
         costo_actual, nodo_actual = heapq.heappop(heap)
         
-        # Si ya fue visitado, saltar
+        # Skip it if it was already visited
         if nodo_actual in visitados:
             continue
         
         visitados.add(nodo_actual)
         nodos_explorados.add(nodo_actual)
         
-        # Verificar si encontramos el objetivo
+        # Check whether we reached the goal
         if nodo_actual == objetivo:
-            # Reconstruir camino
+            # Rebuild the path
             camino = []
             nodo = objetivo
             while nodo is not None:
@@ -80,21 +80,21 @@ def busqueda_costo_uniforme(grafo: Dict, costos: Dict, inicio: str,
             costo_final = costo_g[objetivo]
             return camino, nodos_explorados, len(nodos_explorados), costo_final
         
-        # Explorar vecinos
+        # Explore neighbors
         if nodo_actual in grafo:
             for vecino in grafo[nodo_actual]:
                 if vecino not in visitados:
-                    # Calcular costo del arista
+                    # Compute the edge cost
                     arista = (nodo_actual, vecino)
                     costo_arista = costos.get(arista, 1)  # Por defecto costo 1
                     
                     nuevo_costo = costo_actual + costo_arista
                     
-                    # Si encontramos un camino mejor al vecino
+                    # If we found a better path to the neighbor
                     if vecino not in costo_g or nuevo_costo < costo_g[vecino]:
                         costo_g[vecino] = nuevo_costo
                         padres[vecino] = nodo_actual
                         heapq.heappush(heap, (nuevo_costo, vecino))
     
-    # No se encontró camino
+    # No path found
     return None, nodos_explorados, len(nodos_explorados), None

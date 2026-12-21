@@ -1,13 +1,13 @@
 """
-Búsqueda en Profundidad Limitada (DLS - Depth-Limited Search)
+Depth-Limited Search (DLS)
 
-Variante de DFS que limita la profundidad máxima de búsqueda.
-Útil cuando se conoce una cota superior de la solución.
+A DFS variant that caps the maximum search depth.
+Useful when an upper bound on the solution depth is known.
 
-Características:
-- Completa: SOLO si la solución existe dentro del límite de profundidad
-- NO óptima: puede encontrar soluciones no óptimas
-- Complejidad espacial: O(b*l) donde l es el límite de profundidad
+Properties:
+- Complete: ONLY if the solution lies within the depth limit
+- NOT optimal: it can find non-optimal solutions
+- Space complexity: O(b*l), where l is the depth limit
 """
 
 from typing import List, Tuple, Dict, Set, Optional
@@ -16,19 +16,19 @@ from typing import List, Tuple, Dict, Set, Optional
 def busqueda_profundidad_limitada(grafo: Dict, inicio: str, objetivo: str, 
                                    limite: int) -> Tuple[Optional[List[str]], Set[str], int]:
     """
-    Implementa Búsqueda en Profundidad Limitada (DLS).
+    Runs Depth-Limited Search (DLS).
     
     Args:
-        grafo: Diccionario con estructura {nodo: [nodos_vecinos]}
-        inicio: Nodo de partida
-        objetivo: Nodo objetivo a alcanzar
-        limite: Profundidad máxima permitida
+        grafo: Dictionary shaped {node: [neighbor_nodes]}
+        inicio: Start node
+        objetivo: Goal node to reach
+        limite: Maximum depth allowed
     
     Returns:
-        Tuple con:
-        - Lista de nodos que forman el camino (None si no existe)
-        - Conjunto de nodos explorados
-        - Número de nodos explorados
+        Tuple with:
+        - List of nodes that form the path (None if there is none)
+        - Set of explored nodes
+        - Number of explored nodes
     """
     
     if not isinstance(limite, int) or isinstance(limite, bool) or limite < 0:
@@ -38,20 +38,20 @@ def busqueda_profundidad_limitada(grafo: Dict, inicio: str, objetivo: str,
     
     def dls_recursivo(nodo: str, profundidad: int, padres: Dict) -> Optional[List[str]]:
         """
-        Función recursiva auxiliar para DLS.
+        Recursive helper for DLS.
         
         Args:
-            nodo: Nodo actual
-            profundidad: Profundidad actual
-            padres: Diccionario para rastrear padres
+            nodo: Current node
+            profundidad: Current depth
+            padres: Dictionary to trace parents
         
         Returns:
-            Camino si se encuentra objetivo, None si no
+            The path if the goal is found, None otherwise
         """
         nodos_explorados.add(nodo)
         
         if nodo == objetivo:
-            # Reconstruir camino
+            # Rebuild the path
             camino = []
             n = objetivo
             while n is not None:
@@ -60,11 +60,11 @@ def busqueda_profundidad_limitada(grafo: Dict, inicio: str, objetivo: str,
             camino.reverse()
             return camino
         
-        # Si alcanzamos el límite de profundidad, retornar
+        # If we reached the depth limit, return
         if profundidad == 0:
             return None
         
-        # Explorar vecinos
+        # Explore neighbors
         if nodo in grafo:
             for vecino in grafo[nodo]:
                 if vecino not in padres:  # Para evitar ciclos
@@ -72,12 +72,12 @@ def busqueda_profundidad_limitada(grafo: Dict, inicio: str, objetivo: str,
                     resultado = dls_recursivo(vecino, profundidad - 1, padres)
                     if resultado is not None:
                         return resultado
-                    # Limpiar para permitir exploración desde otros caminos
+                    # Clean up so other paths can explore it
                     del padres[vecino]
         
         return None
     
-    # Inicializar búsqueda
+    # Start the search
     padres = {inicio: None}
     camino = dls_recursivo(inicio, limite, padres)
     

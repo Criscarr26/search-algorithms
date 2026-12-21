@@ -1,15 +1,15 @@
-# Requisitos del proyecto
+# Project requirements
 
-# No hay dependencias externas requieridas
-# El proyecto usa solo librerías estándar de Python:
+# No external dependencies are required.
+# The project uses only the Python standard library:
 # - collections (deque)
-# - heapq (cola de prioridad)
-# - typing (anotaciones de tipo)
-# - time (medición de tiempo)
+# - heapq (priority queue)
+# - typing (type hints)
+# - time (timing)
 
-# Las siguientes líneas son opcionales para desarrolladores
-# que quieran verificar la calidad del código:
+# The lines below are optional, for developers
+# who want to check code quality:
 
-# pylint>=2.0.0  # Linter (opcional)
-# black>=22.0.0  # Formateador de código (opcional)
-# pytest>=7.0.0  # Framework de testing (opcional)
+# pylint>=2.0.0  # Linter (optional)
+# black>=22.0.0  # Code formatter (optional)
+# pytest>=7.0.0  # Testing framework (optional)

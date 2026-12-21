@@ -1,13 +1,13 @@
 """
-Búsqueda de Profundización Iterativa (IDS - Iterative Deepening Search)
+Iterative Deepening Search (IDS)
 
-Combina las ventajas de BFS y DFS: realiza búsquedas con límites de profundidad 
-incrementales (1, 2, 3, ...) hasta encontrar la solución.
+Combines the strengths of BFS and DFS: it runs searches with increasing depth
+limits (1, 2, 3, ...) until it finds the solution.
 
-Características:
-- Completa: encontrará solución si existe
-- Óptima: encuentra la solución óptima (en términos de número de aristas)
-- Complejidad espacial: O(b*d) - mejor que BFS
+Properties:
+- Complete: it finds a solution if one exists
+- Optimal: it finds the optimal solution (in number of edges)
+- Space complexity: O(b*d), better than BFS
 """
 
 from typing import List, Tuple, Dict, Set, Optional
@@ -16,19 +16,19 @@ from typing import List, Tuple, Dict, Set, Optional
 def busqueda_profundizacion_iterativa(grafo: Dict, inicio: str, objetivo: str, 
                                        max_profundidad: int = None) -> Tuple[Optional[List[str]], Set[str], int]:
     """
-    Implementa Búsqueda de Profundización Iterativa (IDS).
+    Runs Iterative Deepening Search (IDS).
     
     Args:
-        grafo: Diccionario con estructura {nodo: [nodos_vecinos]}
-        inicio: Nodo de partida
-        objetivo: Nodo objetivo a alcanzar
-        max_profundidad: Profundidad máxima a explorar (None para sin límite)
+        grafo: Dictionary shaped {node: [neighbor_nodes]}
+        inicio: Start node
+        objetivo: Goal node to reach
+        max_profundidad: Maximum depth to explore (None for no limit)
     
     Returns:
-        Tuple con:
-        - Lista de nodos que forman el camino (None si no existe)
-        - Conjunto de nodos explorados (en TODAS las iteraciones)
-        - Número de nodos explorados (en TODAS las iteraciones)
+        Tuple with:
+        - List of nodes that form the path (None if there is none)
+        - Set of explored nodes (across ALL iterations)
+        - Number of explored nodes (across ALL iterations)
     """
     
     if max_profundidad is not None and (
@@ -43,13 +43,13 @@ def busqueda_profundizacion_iterativa(grafo: Dict, inicio: str, objetivo: str,
     def dls_recursivo(nodo: str, profundidad: int, visitados: Set[str], 
                       padres: Dict) -> Optional[List[str]]:
         """
-        Búsqueda en profundidad limitada interna.
+        Internal depth-limited search.
         """
         todos_nodos_explorados.add(nodo)
         visitados.add(nodo)
         
         if nodo == objetivo:
-            # Reconstruir camino
+            # Rebuild the path
             camino = []
             n = objetivo
             while n is not None:
@@ -71,11 +71,11 @@ def busqueda_profundizacion_iterativa(grafo: Dict, inicio: str, objetivo: str,
         
         return None
     
-    # Determinar profundidad máxima
+    # Work out the maximum depth
     if max_profundidad is None:
         max_profundidad = len(grafo)
     
-    # Iteración: aumentar límite de profundidad gradualmente
+    # Iteration: raise the depth limit step by step
     for limite_actual in range(max_profundidad + 1):
         visitados = set()
         padres = {inicio: None}
@@ -84,5 +84,5 @@ def busqueda_profundizacion_iterativa(grafo: Dict, inicio: str, objetivo: str,
         if resultado is not None:
             return resultado, todos_nodos_explorados, len(todos_nodos_explorados)
     
-    # No se encontró camino
+    # No path found
     return None, todos_nodos_explorados, len(todos_nodos_explorados)
